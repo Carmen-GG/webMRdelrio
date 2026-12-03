@@ -265,3 +265,11 @@ p { margin: 0 0 1em; }
 .footer-logo { width: 110px; height: auto; filter: brightness(0) invert(1); opacity: .92; margin-bottom: 12px; }
 .hero-logo { width: 46%; max-width: 220px; height: auto; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .hero-art:has(.hero-fallback) .hero-stamp { display: none; }
+
+/* Banda familia */
+.family-band { position: relative; margin: 0 0 clamp(48px, 7vw, 96px); overflow: hidden; background: var(--brown); }
+.family-band img { width: 100%; height: clamp(260px, 42vw, 520px); object-fit: cover; object-position: center 35%; opacity: .92; }
+.family-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,26,92,.82) 0%, rgba(14,26,92,.35) 45%, rgba(14,26,92,0) 70%); }
+.family-copy { position: absolute; inset: 0; display: flex; align-items: center; z-index: 1; }
+.family-quote { font-family: var(--serif); font-size: clamp(1.8rem, 4.5vw, 3.4rem); line-height: 1.1; color: #fff; margin: 0; max-width: 12ch; }
+.side-img { width: calc(100% + 56px); max-width: none; margin: -28px -28px 20px; border-radius: var(--radius) var(--radius) 0 0; aspect-ratio: 16 / 10; object-fit: cover; }

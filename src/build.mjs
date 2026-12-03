@@ -152,7 +152,7 @@ page('/', {
 
 <section class="section story">
   <div class="wrap story-grid">
-    ${existsSync(join(root, 'img/historia.jpg')) ? `<img class="story-photo" src="/img/historia.jpg" alt="Obrador de MR del Río" loading="lazy">` : `<div class="story-photo story-fallback" aria-hidden="true"><strong>1940</strong><span>Panadería M. del Río</span><strong>2004</strong><span>Artesanos MR del Río, 100% sin gluten</span><strong>Hoy</strong><span>La tercera generación</span></div>`}
+    ${existsSync(join(root, 'img/obrador-2.webp')) ? `<img class="story-photo" src="/img/obrador-2.webp" alt="Masa de pan recién amasada sobre la mesa del obrador" loading="lazy" width="800" height="327">` : `<div class="story-photo story-fallback" aria-hidden="true"><strong>1940</strong><span>Panadería M. del Río</span><strong>2004</strong><span>Artesanos MR del Río, 100% sin gluten</span><strong>Hoy</strong><span>La tercera generación</span></div>`}
     <div>
       <p class="eyebrow">Nuestra historia</p>
       <h2>Tres generaciones de panaderos</h2>
@@ -160,6 +160,13 @@ page('/', {
       <p>En 2004, a raíz de un cliente que no podía tomar gluten, nació Artesanos MR del Río: una de las primeras panificadoras de Galicia dedicada solo a productos sin gluten. Hoy su nieto continúa el oficio, uniendo lo que aprendió de sus abuelos con las técnicas actuales.</p>
       <a class="link-arrow" href="/nosotros/">Conoce nuestra historia ${icon.arrow}</a>
     </div>
+  </div>
+</section>
+
+<section class="family-band">
+  <img src="/img/historia.webp" alt="Niño comiendo un bocadillo de pan sin gluten" loading="lazy" width="1200" height="557">
+  <div class="family-copy wrap">
+    <p class="family-quote">Como siempre,<br>para toda la familia.</p>
   </div>
 </section>
 
@@ -204,6 +211,7 @@ page('/nosotros/', {
       <p>Somos un equipo ágil y cercano. Trabajamos cada día para mejorar y para que quien nos elige quede satisfecho.</p>
     </div>
     <aside class="side-card">
+      <img class="side-img" src="/img/obrador-1.webp" alt="Niñas merendando pan y bollería sin gluten" loading="lazy" width="800" height="575">
       <h3>Lo que nos define</h3>
       <ul class="check">
         <li>Instalaciones dedicadas solo a productos sin gluten</li>
@@ -219,6 +227,12 @@ page('/nosotros/', {
 });
 
 // ---------- Productos ----------
+const productImg = (name) => {
+  const webp = name.replace(/\.(jpe?g|png)$/i, '.webp');
+  if (existsSync(join(root, 'img/productos', webp))) return webp;
+  if (existsSync(join(root, 'img/productos', name))) return name;
+  return null;
+};
 const nutriRows = [
   ['energy', 'Valor energético'], ['fat', 'Grasas'], ['sat', '  de las cuales saturadas'],
   ['carbs', 'Hidratos de carbono'], ['sugar', '  de los cuales azúcares'], ['protein', 'Proteínas'], ['salt', 'Sal'],
@@ -228,7 +242,7 @@ const itemHtml = (it) => {
   const hasInfo = it.storage || it.usage || it.nutrition || (it.freeFrom && it.freeFrom.length);
   return `
       <li class="product">
-        ${it.img && existsSync(join(root, 'img/productos', it.img)) ? `<img src="/img/productos/${it.img}" alt="${esc(it.name)} sin gluten" loading="lazy" width="600" height="450">` : `<div class="product-ph" aria-hidden="true">${it.emoji || ''}</div>`}
+        ${it.img && productImg(it.img) ? `<img src="/img/productos/${productImg(it.img)}" alt="${esc(it.name)} sin gluten" loading="lazy" width="600" height="450">` : `<div class="product-ph" aria-hidden="true">${it.emoji || ''}</div>`}
         <div class="product-body">
           <h3>${esc(it.name)}${it.note ? ` <span class="note">${esc(it.note)}</span>` : ''}</h3>
           ${tags.length ? `<p class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
@@ -296,6 +310,7 @@ page('/celiaquia/', {
       <p class="small">Esta información es divulgativa y no sustituye el consejo médico. Si sospechas que eres celíaco, consulta a tu médico antes de retirar el gluten de tu dieta.</p>
     </div>
     <aside class="side-card">
+      <img class="side-img" src="/img/obrador-3.webp" alt="Niños sonrientes señalando hacia arriba" loading="lazy" width="800" height="297">
       <h3>¿Por qué un obrador exclusivo?</h3>
       <p>Para una persona celíaca, unas migas bastan para hacer daño. Por eso en nuestras instalaciones solo se elaboran productos sin gluten: así no hay riesgo de contaminación cruzada.</p>
       <a class="btn btn-primary" href="/productos/">Ver productos</a>
