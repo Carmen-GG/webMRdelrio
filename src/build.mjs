@@ -39,8 +39,8 @@ function layout({ path, title, description, body }) {
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#3b2414">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#3e3825">
+<link rel="icon" href="/img/logo-mrdelrio.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ function layout({ path, title, description, body }) {
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(site.name)}, inicio">
-      <span class="brand-mark">MR</span>
+      <img class="brand-logo" src="/img/logo-mrdelrio.png" alt="" width="54" height="51">
       <span class="brand-text"><strong>MR del Río</strong><small>Artesanos sin gluten · desde 1940</small></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menú</button>
@@ -64,7 +64,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="footer-brand">Artesanos MR del Río</p>
+      <img class="footer-logo" src="/img/logo-mrdelrio.png" alt="Artesanos MR del Río, desde 1940" width="110" height="103">
       <p>${esc(site.tagline)}</p>
       <p class="badge-line"><span class="badge">100% sin gluten</span></p>
     </div>
@@ -124,7 +124,7 @@ page('/', {
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      ${existsSync(join(root, 'img/hero.jpg')) ? `<div class="hero-photo" style="background-image:url('/img/hero.jpg')"></div>` : `<div class="hero-photo hero-fallback"><span>🥖</span><span>🥐</span><span>🥟</span><span>🎂</span></div>`}
+      ${existsSync(join(root, 'img/hero.jpg')) ? `<div class="hero-photo" style="background-image:url('/img/hero.jpg')"></div>` : `<div class="hero-photo hero-fallback"><img class="hero-logo" src="/img/logo-mrdelrio.png" alt=""></div>`}
       <div class="hero-stamp"><span>desde</span><strong>1940</strong></div>
     </div>
   </div>
