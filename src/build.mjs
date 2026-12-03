@@ -39,7 +39,7 @@ function layout({ path, title, description, body }) {
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#3e3825">
+<meta name="theme-color" content="#0e1a5c">
 <link rel="icon" href="/img/logo-mrdelrio.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,8 +124,8 @@ page('/', {
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      ${existsSync(join(root, 'img/hero.jpg')) ? `<div class="hero-photo" style="background-image:url('/img/hero.jpg')"></div>` : `<div class="hero-photo hero-fallback"><img class="hero-logo" src="/img/logo-mrdelrio.png" alt=""></div>`}
-      <div class="hero-stamp"><span>desde</span><strong>1940</strong></div>
+      ${existsSync(join(root, 'img/hero.jpg')) ? `<div class="hero-photo" style="background-image:url('/img/hero.jpg')" role="img" aria-label="Logotipo de Artesanos MR del Río, desde 1940, sin gluten"></div>` : `<div class="hero-photo hero-fallback"><img class="hero-logo" src="/img/logo-mrdelrio.png" alt=""></div>`}
+      <div class="hero-stamp"><strong>100%</strong><span>sin gluten</span></div>
     </div>
   </div>
 </section>
