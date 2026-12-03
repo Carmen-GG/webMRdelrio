@@ -1,6 +1,6 @@
 // Genera la web estática en /public a partir de src/data.mjs.
 // Uso: node src/build.mjs
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, categories, stores } from './data.mjs';
@@ -219,14 +219,29 @@ page('/nosotros/', {
 });
 
 // ---------- Productos ----------
-const itemHtml = (it) => `
+const nutriRows = [
+  ['energy', 'Valor energético'], ['fat', 'Grasas'], ['sat', '  de las cuales saturadas'],
+  ['carbs', 'Hidratos de carbono'], ['sugar', '  de los cuales azúcares'], ['protein', 'Proteínas'], ['salt', 'Sal'],
+];
+const itemHtml = (it) => {
+  const tags = [it.weight, it.vegan ? 'Apto para veganos' : null].filter(Boolean);
+  const hasInfo = it.storage || it.usage || it.nutrition;
+  return `
       <li class="product">
-        ${it.img ? `<img src="/img/productos/${it.img}" alt="${esc(it.name)}" loading="lazy" width="400" height="300">` : ''}
-        <div>
+        ${it.img && existsSync(join(root, 'img/productos', it.img)) ? `<img src="/img/productos/${it.img}" alt="${esc(it.name)} sin gluten" loading="lazy" width="600" height="450">` : `<div class="product-ph" aria-hidden="true">${it.emoji || ''}</div>`}
+        <div class="product-body">
           <h3>${esc(it.name)}${it.note ? ` <span class="note">${esc(it.note)}</span>` : ''}</h3>
+          ${tags.length ? `<p class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
           ${it.desc ? `<p>${esc(it.desc)}</p>` : ''}
+          ${hasInfo ? `<details>
+            <summary>Conservación e información nutricional</summary>
+            ${it.storage ? `<p><strong>Conservación:</strong> ${esc(it.storage)}</p>` : ''}
+            ${it.usage ? `<p><strong>Cómo consumir:</strong> ${esc(it.usage)}</p>` : ''}
+            ${it.nutrition ? `<table class="nutri"><caption>Por cada 100 g</caption><tbody>${nutriRows.filter(([k]) => it.nutrition[k]).map(([k, l]) => `<tr${l.startsWith('  ') ? ' class="sub"' : ''}><th scope="row">${esc(l.trim())}</th><td>${esc(it.nutrition[k])}</td></tr>`).join('')}</tbody></table>` : ''}
+          </details>` : ''}
         </div>
       </li>`;
+};
 
 page('/productos/', {
   title: 'Productos sin gluten',
@@ -247,7 +262,7 @@ ${categories.map(c => `
       <h2><span aria-hidden="true">${c.emoji}</span> ${esc(c.name)}</h2>
       <p>${esc(c.intro)}</p>
     </div>
-    <ul class="product-grid">${c.items.map(itemHtml).join('')}
+    <ul class="product-grid">${c.items.map(it => itemHtml({ emoji: c.emoji, ...it })).join('')}
     </ul>
   </div>
 </section>`).join('')}
