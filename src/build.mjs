@@ -124,7 +124,7 @@ page('/', {
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      ${existsSync(join(root, 'img/hero.jpg')) ? `<div class="hero-photo" style="background-image:url('/img/hero.jpg')" role="img" aria-label="Logotipo de Artesanos MR del Río, desde 1940, sin gluten"></div>` : `<div class="hero-photo hero-fallback"><img class="hero-logo" src="/img/logo-mrdelrio.png" alt=""></div>`}
+      ${existsSync(join(root, 'img/hero.jpg')) ? `<img class="hero-photo" src="/img/hero.jpg" alt="Logotipo de Artesanos MR del Río, desde 1940, sin gluten" width="784" height="718">` : `<div class="hero-photo hero-fallback"><img class="hero-logo" src="/img/logo-mrdelrio.png" alt=""></div>`}
       <div class="hero-stamp"><strong>100%</strong><span>sin gluten</span></div>
     </div>
   </div>
@@ -152,7 +152,7 @@ page('/', {
 
 <section class="section story">
   <div class="wrap story-grid">
-    ${existsSync(join(root, 'img/historia.jpg')) ? `<div class="story-photo" style="background-image:url('/img/historia.jpg')" role="img" aria-label="Obrador de MR del Río"></div>` : `<div class="story-photo story-fallback" aria-hidden="true"><strong>1940</strong><span>Panadería M. del Río</span><strong>2004</strong><span>Artesanos MR del Río, 100% sin gluten</span><strong>Hoy</strong><span>La tercera generación</span></div>`}
+    ${existsSync(join(root, 'img/historia.jpg')) ? `<img class="story-photo" src="/img/historia.jpg" alt="Obrador de MR del Río" loading="lazy">` : `<div class="story-photo story-fallback" aria-hidden="true"><strong>1940</strong><span>Panadería M. del Río</span><strong>2004</strong><span>Artesanos MR del Río, 100% sin gluten</span><strong>Hoy</strong><span>La tercera generación</span></div>`}
     <div>
       <p class="eyebrow">Nuestra historia</p>
       <h2>Tres generaciones de panaderos</h2>

@@ -109,7 +109,7 @@ p { margin: 0 0 1em; }
 .hero-art { position: relative; }
 .hero-photo {
   aspect-ratio: 784 / 718; border-radius: 48% 48% var(--radius) var(--radius) / 40% 40% var(--radius) var(--radius);
-  background: var(--cream-2) center / cover no-repeat;
+  background: var(--cream-2); object-fit: cover; width: 100%; height: auto;
   box-shadow: var(--shadow);
 }
 .hero-stamp {
@@ -157,7 +157,7 @@ p { margin: 0 0 1em; }
 
 .story { background: var(--cream-2); padding-top: clamp(48px, 7vw, 96px) !important; }
 .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
-.story-photo { aspect-ratio: 4 / 3; border-radius: var(--radius); background: var(--line) center / cover no-repeat; box-shadow: var(--shadow); }
+.story-photo { aspect-ratio: 4 / 3; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); background: var(--line); box-shadow: var(--shadow); }
 @media (max-width: 880px) { .story-grid { grid-template-columns: 1fr; } }
 
 .split-cta {
