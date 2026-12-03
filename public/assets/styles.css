@@ -246,3 +246,16 @@ p { margin: 0 0 1em; }
 .nutri th, .nutri td { padding: 4px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
 .nutri td { text-align: right; font-variant-numeric: tabular-nums; }
 .nutri tr.sub th { padding-left: 12px; color: var(--ink-2); }
+
+/* Sin foto: composición de respaldo */
+.hero-fallback {
+  display: grid; grid-template-columns: 1fr 1fr; place-items: center; padding: 18% 12% 12%;
+  background: radial-gradient(circle at 50% 35%, #fff7e6 0, var(--cream-2) 60%, var(--line) 100%);
+}
+.hero-fallback span { font-size: clamp(3rem, 8vw, 5rem); filter: drop-shadow(0 8px 12px rgba(59,36,20,.18)); }
+.story-fallback {
+  display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 10px 20px; padding: 32px;
+  background: var(--brown); color: var(--cream);
+}
+.story-fallback strong { font-family: var(--serif); font-size: 1.8rem; color: var(--gold-2); line-height: 1.2; }
+.story-fallback span { align-self: center; }

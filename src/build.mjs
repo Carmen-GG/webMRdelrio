@@ -124,7 +124,7 @@ page('/', {
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="hero-photo" style="background-image:url('/img/hero.jpg')"></div>
+      ${existsSync(join(root, 'img/hero.jpg')) ? `<div class="hero-photo" style="background-image:url('/img/hero.jpg')"></div>` : `<div class="hero-photo hero-fallback"><span>🥖</span><span>🥐</span><span>🥟</span><span>🎂</span></div>`}
       <div class="hero-stamp"><span>desde</span><strong>1940</strong></div>
     </div>
   </div>
@@ -152,7 +152,7 @@ page('/', {
 
 <section class="section story">
   <div class="wrap story-grid">
-    <div class="story-photo" style="background-image:url('/img/historia.jpg')" role="img" aria-label="Obrador de MR del Río"></div>
+    ${existsSync(join(root, 'img/historia.jpg')) ? `<div class="story-photo" style="background-image:url('/img/historia.jpg')" role="img" aria-label="Obrador de MR del Río"></div>` : `<div class="story-photo story-fallback" aria-hidden="true"><strong>1940</strong><span>Panadería M. del Río</span><strong>2004</strong><span>Artesanos MR del Río, 100% sin gluten</span><strong>Hoy</strong><span>La tercera generación</span></div>`}
     <div>
       <p class="eyebrow">Nuestra historia</p>
       <h2>Tres generaciones de panaderos</h2>
