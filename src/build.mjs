@@ -225,7 +225,7 @@ const nutriRows = [
 ];
 const itemHtml = (it) => {
   const tags = [it.weight, it.vegan ? 'Apto para veganos' : null].filter(Boolean);
-  const hasInfo = it.storage || it.usage || it.nutrition;
+  const hasInfo = it.storage || it.usage || it.nutrition || (it.freeFrom && it.freeFrom.length);
   return `
       <li class="product">
         ${it.img && existsSync(join(root, 'img/productos', it.img)) ? `<img src="/img/productos/${it.img}" alt="${esc(it.name)} sin gluten" loading="lazy" width="600" height="450">` : `<div class="product-ph" aria-hidden="true">${it.emoji || ''}</div>`}
@@ -234,7 +234,8 @@ const itemHtml = (it) => {
           ${tags.length ? `<p class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
           ${it.desc ? `<p>${esc(it.desc)}</p>` : ''}
           ${hasInfo ? `<details>
-            <summary>Conservación e información nutricional</summary>
+            <summary>Alérgenos, conservación y nutrición</summary>
+            ${it.freeFrom && it.freeFrom.length ? `<p><strong>Sin:</strong> ${esc(it.freeFrom.join(', '))}.</p>` : ''}
             ${it.storage ? `<p><strong>Conservación:</strong> ${esc(it.storage)}</p>` : ''}
             ${it.usage ? `<p><strong>Cómo consumir:</strong> ${esc(it.usage)}</p>` : ''}
             ${it.nutrition ? `<table class="nutri"><caption>Por cada 100 g</caption><tbody>${nutriRows.filter(([k]) => it.nutrition[k]).map(([k, l]) => `<tr${l.startsWith('  ') ? ' class="sub"' : ''}><th scope="row">${esc(l.trim())}</th><td>${esc(it.nutrition[k])}</td></tr>`).join('')}</tbody></table>` : ''}
